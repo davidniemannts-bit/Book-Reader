@@ -12,6 +12,73 @@
 <body>
   <h1>Book Reader</h1>
   <p>Willkommen bei Book Reader.</p>
+  <!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suchfeld-Beispiel</title>
+    <style>
+        /* Einfaches Styling für das Suchfeld */
+        .search-container {
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .search-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-input {
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 300px;
+        }
+
+        .search-button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .search-button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="search-container">
+        <!-- 
+          Das 'action'-Attribut legt fest, wohin die Daten gesendet werden.
+          Hier wird beispielhaft die Google-Suche verwendet.
+        -->
+        <form class="search-form" action="https://www.google.com/search" method="GET">
+            
+            <!-- Das 'name'-Attribut ist wichtig: Es definiert den Parameter-Namen in der URL -->
+            <input 
+                type="search" 
+                name="q" 
+                class="search-input" 
+                placeholder="Suchbegriff eingeben..." 
+                aria-label="Suche"
+            >
+            
+            <button type="submit" class="search-button">Suchen</button>
+        </form>
+    </div>
+
+</body>
+</html>
+
   <div class="karte">
     <h2>Bücher:</h2>
   </div>
