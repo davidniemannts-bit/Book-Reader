@@ -1,1 +1,38 @@
-<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Book Reader – Deine Bibliothek</title><link rel="stylesheet" href="style.css"></head><body><div class="app"><aside class="sidebar"><a class="brand" href="index.html"><span class="brand-mark">📖</span>Book Reader</a><div><div class="nav-label">Bibliothek</div><nav class="nav"><a class="active" href="index.html">⌂ &nbsp; Entdecken</a><a href="#bookGrid">▤ &nbsp; Alle Bücher</a><a href="dev.html">✦ &nbsp; Dev Studio</a></nav></div><div class="side-note">Ein guter Ort für große Abenteuer. Entdecke Geschichten, Märchen und neue Welten.</div></aside><main class="main"><header class="topbar"><div><div class="eyebrow">Deine digitale Bibliothek</div><h1>Schön, dass du da bist.</h1></div><div class="avatar">B</div></header><section class="hero"><div><div class="eyebrow">BOOK READER · LESEWELT</div><h2>Jede Geschichte öffnet eine neue Welt.</h2><p>Finde dein nächstes Abenteuer – von fantasievollen Märchen bis zu spannenden Geschichten über Technik und Zukunft.</p></div><div class="hero-art" aria-hidden="true">📚</div></section><div class="search-wrap"><span class="search-icon">⌕</span><input id="bookSearch" type="search" placeholder="Suche nach Titel, Thema oder Autor ..." aria-label="Bücher suchen"></div><div class="section-head"><h2>Für dich ausgewählt</h2><span id="bookCount">Bücher</span></div><div class="chips"><button class="chip active" data-category="Alle">Alle</button><button class="chip" data-category="Märchen">Märchen</button><button class="chip" data-category="Abenteuer">Abenteuer</button><button class="chip" data-category="Science-Fiction">Science-Fiction</button></div><div id="bookGrid" class="grid"></div><p class="footer">Book Reader · Gemeinfreie Stoffe und eigene Geschichten · Texte für junge Leserinnen und Leser</p></main></div><script src="books.js"></script><script src="app.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book Reader</title>
+  <style>
+    body { font-family: sans-serif; background: #fff8dc; color: #000; }
+    h1 { color: #000; }
+    .karte { border: 2px solid #000; padding: 8px; }
+    .search-container { margin: 16px 0; }
+    .search-form { display: flex; max-width: 420px; }
+    .search-input { flex: 1; padding: 9px; font: inherit; }
+    .search-button { display: flex; align-items: center; justify-content: center; padding: 8px 12px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Book Reader</h1>
+  <p>Willkommen bei Book Reader.</p>
+  <div class="search-container">
+    <form action="https://book-reader.lpr.prod.page" method="get" class="search-form">
+      <input type="text" name="q" placeholder="Suchbegriff eingeben..." class="search-input" required>
+      <button type="submit" class="search-button" aria-label="Suchen">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+    </form>
+  </div>
+  <div class="karte">
+    <h2>Bücher:</h2>
+  </div>
+  <a href="Geschichte 1.html">Das Geheimnis des alten Computers</a>
+  <br>
+  <a href="Geschichte 2.html">Das komische Programm</a>
+</body>
+</html>
