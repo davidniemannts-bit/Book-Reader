@@ -2,51 +2,132 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
   <title>Book Reader</title>
   <style>
-    body { font-family: sans-serif; background: #fff8dc; }
-    h1 { color: var(--farbe-primaer); }
-    .karte { border: 2px solid var(--farbe-primaer); padding: 8px; }
+    :root{--ink:#172033;--muted:#697386;--line:#e6e9f0;--accent:#5b63e6;--surface:#fff;--bg:#f7f8fc}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+    .topbar{height:76px;background:rgba(255,255,255,.92);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 clamp(20px,6vw,88px);gap:13px}
+    .logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#777cf4,#4d54d8);display:grid;place-items:center;box-shadow:0 6px 16px #5b63e633}
+    .logo svg{width:25px;height:25px}
+    .brand{font-size:20px;font-weight:750;letter-spacing:-.6px}
+    .brand small{display:block;color:var(--muted);font-size:11px;font-weight:550;letter-spacing:.5px;margin-top:1px}
+    main{width:min(900px,calc(100% - 36px));margin:62px auto}
+    .intro{text-align:center;margin-bottom:34px}
+    .eyebrow{color:var(--accent);font-size:12px;font-weight:750;letter-spacing:1.6px;text-transform:uppercase}
+    h1{font-size:clamp(32px,5vw,46px);letter-spacing:-1.8px;margin:10px 0 9px}
+    .subtitle{color:var(--muted);font-size:16px;margin:0}
+    .search-panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px;display:flex;gap:8px;box-shadow:0 12px 35px #20294b0a}
+    .search-panel input{flex:1;min-width:0;border:0;outline:0;padding:13px 14px;font:inherit;font-size:15px;color:var(--ink);background:transparent}
+    .search-panel input::placeholder{color:#9aa2b1}
+    .search-panel button{border:0;border-radius:12px;background:var(--accent);color:white;padding:0 23px;font:inherit;font-weight:650;cursor:pointer}
+    .search-panel button:hover{background:#484fce}
+    .section-head{display:flex;align-items:center;justify-content:space-between;margin:35px 2px 14px}
+    h2{font-size:18px;letter-spacing:-.3px;margin:0}
+    #result-count{font-size:13px;color:var(--muted)}
+    .books{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+    .book{display:block;text-decoration:none;color:inherit;background:white;border:1px solid var(--line);border-radius:16px;padding:20px;transition:transform .18s,box-shadow .18s,border-color .18s}
+    .book:hover{transform:translateY(-3px);border-color:#c9cbfa;box-shadow:0 12px 28px #20294b0d}
+    .book-icon{width:40px;height:46px;border-radius:8px 11px 11px 8px;background:#eeefff;color:var(--accent);display:grid;place-items:center;margin-bottom:16px}
+    .book-icon svg{width:22px;height:22px}
+    .book h3{font-size:16px;margin:0 0 7px;letter-spacing:-.2px}
+    .book p{font-size:13px;color:var(--muted);line-height:1.55;margin:0}
+    .open-label{display:inline-block;margin-top:17px;color:var(--accent);font-size:13px;font-weight:700}
+    .empty{display:none;text-align:center;padding:30px 16px;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:16px}
+    footer{text-align:center;color:#9aa2b1;font-size:12px;padding:35px 16px 28px}
+    @media(max-width:520px){main{margin:42px auto}.search-panel{gap:2px}.search-panel button{padding:0 15px}.topbar{height:68px}}
   </style>
 </head>
 <body>
-  <h1>Book Reader</h1>
-  <p>Willkommen bei Book Reader.</p>
-  <!DOCTYPE html>
-<html lang="de">
-<head>
-<form role="search" method="get"
-action="https://www.book-reader.lpr.prod.page"
-class="wp-block-search__button-outside wp-block-search__text-button wp-block-search">
-
-    <label class="wp-block-search__label"
-    for="wp-block-search__input-2">Suchen</label>
-
-    <div class="wp-block-search__inside-wrapper"
-    style="width: 796px">
-
-        <input
-        class="wp-block-search__input"
-        id="wp-block-search__input-2"
-        type="search"
-        name="s"
-        required />
-
-        <button
-        class="wp-block-search__button wp-element-button"
-        type="submit">
-            Suchen
-        </button>
-
+  <header class="topbar">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 7h8M8 11h8"/></svg>
     </div>
-</form>
+    <div class="brand">Book Reader<small>DEINE DIGITALE BIBLIOTHEK</small></div>
+  </header>
 
-  <div class="karte">
-    <h2>Bücher:</h2>
-  </div>
-  <a href="Geschichte 1.html">Das Geheimnis des alten Computers</a>
-</body>
-</html>
-  <a href="Geschichte 2.html">Das komische Programm</a>
+  <main>
+    <section class="intro">
+      <div class="eyebrow">Willkommen zurück</div>
+      <h1>Finde deine nächste Geschichte.</h1>
+      <p class="subtitle">Durchsuche deine Bücher und entdecke spannende Geschichten.</p>
+    </section>
+
+    <form class="search-panel" id="search-form" role="search">
+      <input id="book-search" type="search" placeholder="Buchtitel oder Inhalt suchen …" aria-label="Bücher durchsuchen" autocomplete="off">
+      <button type="submit">Suchen</button>
+    </form>
+
+    <div class="section-head">
+      <h2 id="list-title">Deine Bücher</h2>
+      <span id="result-count" aria-live="polite">2 Bücher</span>
+    </div>
+    <section class="books" id="book-list">
+      <a class="book" href="Geschichte 1.html" data-title="Das Geheimnis des alten Computers" data-description="Leon entdeckt auf dem Dachboden einen alten Computer und das Programm NOVA.">
+        <div class="book-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v17H7.5A2.5 2.5 0 0 0 5 21.5z"/><path d="M5 4.5v17M9 7h7M9 11h7"/></svg></div>
+        <h3>Das Geheimnis des alten Computers</h3>
+        <p>Leon entdeckt einen geheimnisvollen Computer und ein Programm namens NOVA.</p>
+        <span class="open-label">Geschichte lesen →</span>
+      </a>
+      <a class="book" href="Geschichte 2.html" data-title="Das komische Programm" data-description="Mia findet PROJECT ATLAS und wird Administratorin einer geheimnisvollen digitalen Stadt Neo City.">
+        <div class="book-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v17H7.5A2.5 2.5 0 0 0 5 21.5z"/><path d="M5 4.5v17M9 7h7M9 11h7"/></svg></div>
+        <h3>Das komische Programm</h3>
+        <p>Mia entdeckt PROJECT ATLAS und eine geheimnisvolle digitale Stadt.</p>
+        <span class="open-label">Geschichte lesen →</span>
+      </a>
+    </section>
+    <div class="empty" id="empty-state">Keine passenden Bücher gefunden. Probiere einen anderen Suchbegriff.</div>
+  </main>
+  <footer>Book Reader · Deine Geschichten an einem Ort</footer>
+
+  <script>
+    const form = document.getElementById('search-form');
+    const input = document.getElementById('book-search');
+    const cards = [...document.querySelectorAll('.book')];
+    const count = document.getElementById('result-count');
+    const title = document.getElementById('list-title');
+    const empty = document.getElementById('empty-state');
+
+    // Lade auch den tatsächlichen Buchtext, damit die Suche nicht nur Titel findet.
+    const bookText = new Map(cards.map(card => [card, '']));
+    Promise.all(cards.map(async card => {
+      try {
+        const response = await fetch(card.getAttribute('href'));
+        if (response.ok) {
+          const html = await response.text();
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+          bookText.set(card, doc.body.textContent || '');
+        }
+      } catch (_) {
+        // Bei lokaler Vorschau ohne Fetch bleibt die Titelsuche weiterhin verfügbar.
+      }
+    })).then(() => filterBooks(input.value));
+
+    function filterBooks(rawQuery) {
+      const query = rawQuery.trim().toLocaleLowerCase('de');
+      let visible = 0;
+      cards.forEach(card => {
+        const searchable = [
+          card.dataset.title,
+          card.dataset.description,
+          bookText.get(card)
+        ].join(' ').toLocaleLowerCase('de');
+        const match = !query || searchable.includes(query);
+        card.hidden = !match;
+        if (match) visible++;
+      });
+      count.textContent = visible + (visible === 1 ? ' Buch' : ' Bücher');
+      title.textContent = query ? 'Suchergebnisse' : 'Deine Bücher';
+      empty.style.display = visible ? 'none' : 'block';
+    }
+
+    input.addEventListener('input', () => filterBooks(input.value));
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      filterBooks(input.value);
+    });
+  </script>
 </body>
 </html>
