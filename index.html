@@ -15,18 +15,31 @@
   <!DOCTYPE html>
 <html lang="de">
 <head>
-<div class="search-container">
-  <form action="https://book-reader.lpr.prod.page" method="get" class="search-form">
-    <input type="text" name="q" placeholder="Suchbegriff eingeben..." class="search-input" required>
-    <button type="submit" class="search-button" aria-label="Suchen">
-      <!-- SVG-Suchsymbol -->
-      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="11" cy="11" r="8"></circle>
-        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-      </svg>
-    </button>
-  </form>
-</div>
+<form role="search" method="get"
+action="https://www.book-reader.lpr.prod.page"
+class="wp-block-search__button-outside wp-block-search__text-button wp-block-search">
+
+    <label class="wp-block-search__label"
+    for="wp-block-search__input-2">Suchen</label>
+
+    <div class="wp-block-search__inside-wrapper"
+    style="width: 796px">
+
+        <input
+        class="wp-block-search__input"
+        id="wp-block-search__input-2"
+        type="search"
+        name="s"
+        required />
+
+        <button
+        class="wp-block-search__button wp-element-button"
+        type="submit">
+            Suchen
+        </button>
+
+    </div>
+</form>
 
   <div class="karte">
     <h2>Bücher:</h2>
