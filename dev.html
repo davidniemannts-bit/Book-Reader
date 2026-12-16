@@ -1,16 +1,30 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dev Studio – Book Reader</title><link rel="stylesheet" href="style.css"></head>
-<body><div class="app"><aside class="sidebar"><a class="brand" href="index.html"><span class="brand-mark">📖</span>Book Reader</a><div class="nav-label">Navigation</div><nav class="nav"><a href="index.html">⌂ &nbsp; Bibliothek</a><a class="active" href="dev.html">✦ &nbsp; Dev Studio</a></nav><div class="side-note">Reiche eigene Geschichten ein und verwalte veröffentlichte Bücher zentral.</div></aside>
-<main class="main"><header class="topbar"><div><div class="eyebrow">BOOK READER · ENTWICKLERBEREICH</div><h1>Dev Studio</h1></div><div class="avatar">D</div></header>
+<body><svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+<symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 7v14M3 18V5a2 2 0 0 1 2-2h3a4 4 0 0 1 4 4 4 4 0 0 1 4-4h3a2 2 0 0 1 2 2v13h-5a4 4 0 0 0-4 3 4 4 0 0 0-4-3H3z"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 8-2.5 6-5.5 2 2-5.5z"/></symbol>
+<symbol id="i-library" viewBox="0 0 24 24"><path d="M4 4v16M9 4v16M14 4v16M19 4v16M2 20h20M2 4h20"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-11-2 14"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m6 6-6-6 6-6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="i-feather" viewBox="0 0 24 24"><path d="M20 4C10 3 4 8 4 15a5 5 0 0 0 5 5c7 0 12-6 11-16zM3 21c4-5 8-8 13-11"/></symbol>
+<symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 14c-2 0-3 2-3 5 3 0 5-1 5-3m2-7 6 6m-9 0 6 6M14 4c2-2 5-2 7-2 0 2 0 5-2 7l-7 7-5-5z"/><circle cx="16" cy="8" r="1"/></symbol>
+<symbol id="i-crown" viewBox="0 0 24 24"><path d="m2 7 5 4 5-7 5 7 5-4-2 13H4zM4 21h16"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4C10 3 4 8 4 15a5 5 0 0 0 5 5c7 0 12-6 11-16zM3 21c4-5 8-8 13-11"/></symbol>
+<symbol id="i-wand" viewBox="0 0 24 24"><path d="m4 20 12-12M14 4l1-2m4 6 2-1M8 4l1 2m9 12 2 1M3 12l2 1"/></symbol></svg><div class="app"><aside class="sidebar"><a class="brand" href="index.html"><span class="brand-mark"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-book-open"></use></svg></span>Book Reader</a><div class="nav-label">Navigation</div><nav class="nav"><a href="index.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-library"></use></svg>Bibliothek</a><a class="active" href="dev.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-code"></use></svg>Dev Studio</a></nav><div class="side-note">Reiche eigene Geschichten ein und verwalte veröffentlichte Bücher zentral.</div></aside>
+<main class="main"><header class="topbar"><div><div class="eyebrow">BOOK READER · ENTWICKLERBEREICH</div><h1>Dev Studio</h1></div><div class="avatar"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-user"></use></svg></div></header>
 <section class="panel"><h2 style="margin-top:0">Eigenes Buch einreichen</h2><p style="color:#75809a;font-size:14px;line-height:1.6">Dein Buch wird online gespeichert. Nach der Prüfung durch den Admin erscheint es für alle Leserinnen und Leser in der Bibliothek.</p>
 <form id="bookForm"><div class="field"><label for="title">Buchtitel</label><input id="title" required maxlength="120" placeholder="z. B. Das Abenteuer im Wolkenland"></div>
 <div class="field"><label for="author">Autor / Urheber</label><input id="author" maxlength="100" placeholder="Dein Name oder Originalautor"></div>
 <div class="field"><label for="category">Kategorie</label><select id="category"><option>Märchen</option><option>Abenteuer</option><option>Science-Fiction</option><option>Fantasy</option><option>Sonstiges</option></select></div>
 <div class="field"><label for="age">Altersempfehlung</label><select id="age"><option>6–9</option><option>8–12</option><option>10–15</option><option>12–15</option><option>Für alle</option></select></div>
-<div class="field"><label for="emoji">Buchsymbol (Emoji)</label><input id="emoji" maxlength="8" value="📘"></div>
+<div class="field"><label for="emoji">Buch-Icon</label><select id="emoji"><option value="book-open">Buch</option><option value="feather">Feder</option><option value="rocket">Rakete</option><option value="crown">Krone</option><option value="leaf">Blatt</option><option value="wand">Zauberstab</option></select></div>
 <div class="field"><label for="description">Kurzbeschreibung</label><input id="description" maxlength="300" placeholder="Worum geht es in deinem Buch?"></div>
 <div class="field"><label for="text">Buchtext</label><textarea id="text" required maxlength="100000" placeholder="Schreibe oder füge hier deine Geschichte ein ..."></textarea></div>
-<button class="primary" type="submit">＋ Online einreichen</button><p class="notice" id="submitNotice" aria-live="polite">Bitte reiche nur Texte ein, die du selbst geschrieben hast oder rechtmäßig verwenden darfst. Eingereichte Bücher werden erst nach Freigabe veröffentlicht.</p></form></section>
+<button class="primary" type="submit"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus"></use></svg>Online einreichen</button><p class="notice" id="submitNotice" aria-live="polite">Bitte reiche nur Texte ein, die du selbst geschrieben hast oder rechtmäßig verwenden darfst. Eingereichte Bücher werden erst nach Freigabe veröffentlicht.</p></form></section>
 <section id="adminSection" class="panel" style="margin-top:24px"><h2 style="margin-top:0">Adminbereich · Veröffentlichungen</h2>
 <div id="loginPanel"><p style="color:#75809a;font-size:14px">Melde dich an, um Einreichungen zu prüfen, freizugeben oder abzulehnen.</p><form id="loginForm"><div class="field"><label for="adminPassword">Admin-Passwort</label><input id="adminPassword" type="password" autocomplete="current-password" required></div><button class="primary" type="submit">Anmelden</button><p class="notice" id="loginNotice" aria-live="polite"></p></form></div>
 <div id="moderationPanel" hidden><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><p id="moderationCount">Einreichungen</p><button class="secondary" id="logoutButton" type="button">Abmelden</button></div><div id="moderationList" class="grid"></div></div></section>
