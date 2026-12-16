@@ -146,7 +146,7 @@ app.delete("/api/admin/books/:id", requireAdmin, async (req, res) => {
 });
 
 app.use(express.static(path.join(__dirname), { extensions: ["html"] }));
-app.get("*", (req, res) => res.sendFile(path.join(__dirname, "index.html")));
+
 app.use((err, _req, res, _next) => {
   console.error("Server error:", err.message);
   res.status(500).json({ error: "Interner Serverfehler." });
